@@ -1,0 +1,352 @@
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.reception-desk {
+  --navy: #12355c;
+  --teal: #1f7a8c;
+  --bg: #f4f7f9;
+  --line: #dfe6ec;
+  --muted: #526273;
+
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--navy);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.reception-desk button,
+.reception-desk input {
+  font: inherit;
+}
+.reception-desk button {
+  cursor: pointer;
+}
+.reception-desk button:focus-visible,
+.reception-desk input:focus-visible {
+  outline: 3px solid #f0a83c;
+  outline-offset: 2px;
+}
+
+/* ===== Sidebar ===== */
+.left-panel {
+  width: 230px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px 16px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.left-panel-pages {
+  font-size: small;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #dbe6f0;
+  text-align: left;
+}
+.left-panel-pages:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.left-panel-pages:first-of-type,
+.left-panel-pages.active {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ===== Header ===== */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 500px);
+  grid-template-areas: "hospital search" "title search";
+  align-items: center;
+  column-gap: 20px;
+  margin-bottom: 22px;
+}
+.header h2 {
+  grid-area: hospital;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.header h1 {
+  grid-area: title;
+  font-size: 1.7rem;
+  text-transform: capitalize;
+}
+.header form {
+  grid-area: search;
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  border: 1px solid #c5d0da;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.search-button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.search-button::first-letter {
+  text-transform: uppercase;
+}
+.search-button:hover {
+  background: #175f6e;
+}
+
+/* ===== Stat cards ===== */
+.reception-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.reception-cards > div,
+.toady-queue,
+.quick-action {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.reception-cards > div {
+  padding: 16px 18px;
+}
+.reception-cards h2 {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.reception-cards h2::first-letter {
+  text-transform: uppercase;
+}
+.reception-cards p {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* ===== Queue ===== */
+.reception-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.toady-queue {
+  padding: 16px 20px;
+}
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+.queue-header h2 {
+  font-size: 1.1rem;
+}
+.queue-header h2::first-letter {
+  text-transform: uppercase;
+}
+.viewall {
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-weight: 600;
+}
+.viewall:hover {
+  text-decoration: underline;
+}
+
+.queue-details {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.queue-details h3 {
+  grid-column: 1;
+  font-size: 1rem;
+  text-transform: capitalize;
+}
+.queue-details p {
+  grid-column: 1;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.queue-details p::first-letter {
+  text-transform: uppercase;
+}
+
+/* Status badge: amber = waiting */
+.queue-details span {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fdebc8;
+  color: #7a4d00;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.queue-details span::first-letter {
+  text-transform: uppercase;
+}
+
+/* The header is div 1, so the patient rows are 2 to 5 */
+.queue-details:nth-of-type(3) span,
+.queue-details span.status-consultation {
+  background: #d3ede6;
+  color: #0d5a4a;
+}
+.queue-details:nth-of-type(5) span,
+.queue-details span.status-absent {
+  background: #e6e8eb;
+  color: #454d57;
+}
+
+/* ===== Quick actions and beds ===== */
+.quick-action {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 18px 20px;
+}
+.quick-action > h3,
+.quick-action > button,
+.avaliable {
+  grid-column: 1 / -1;
+}
+.quick-action > h3::first-letter {
+  text-transform: uppercase;
+}
+
+.actions {
+  padding: 12px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--teal);
+}
+.actions h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.actions h2::first-letter {
+  text-transform: uppercase;
+}
+.actions:hover {
+  background: var(--teal);
+  color: #fff;
+}
+
+.avaliable {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.avaliable::before {
+  content: "Beds available";
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+.avaliable p {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+/* ===== Smaller screens ===== */
+@media (max-width: 1000px) {
+  .reception-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reception-middle {
+    grid-template-columns: 1fr;
+  }
+  .header {
+    grid-template-columns: 1fr;
+    grid-template-areas: "hospital" "title" "search";
+    row-gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .reception-desk {
+    flex-direction: column;
+  }
+  .left-panel {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+  .logo {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .content {
+    padding: 16px;
+  }
+  .header form {
+    flex-direction: column;
+  }
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.logo img {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+.logo small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #dbe6f0;
+}

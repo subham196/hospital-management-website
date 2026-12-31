@@ -1,0 +1,185 @@
+
+ 
+ *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+.login-error {
+  color: #e5484d;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+/* ---------- Left panel ---------- */
+.login-container1 {
+  position: relative;
+  flex: 0 0 44%;
+  background: #063e72;
+  color: #fff;
+  padding: 24px 40px;
+  display: flex;
+  flex-direction: row;
+ 
+}
+
+.login-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.hospital-div {
+  margin-top: 70px;
+  padding-left: 10px;
+  max-width: 360px;
+}
+
+.hospital-div h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.hospital-div p {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.divs {
+  background: #3f74a8;
+  border-radius: 20px;
+  padding: 12px 22px;
+  margin-bottom: 14px;
+  width: 100%;
+  max-width: 330px;
+}
+
+.divs h4 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-note {
+  position: absolute;
+  bottom: 22px;
+  left: 40px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Right panel ---------- */
+.login-container2 {
+  flex: 1;
+  background: #eef7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 340px;
+  background: #b8dcf8;
+  padding: 24px 12px 14px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.login-form h3 {
+  font-size: 22px;
+  font-weight: 500;
+  padding: 0 4px;
+}
+
+.login-sub {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 4px 4px 22px;
+}
+
+.form-input {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+}
+
+.form-input label {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.form-input input {
+  height: 38px;
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  padding: 0 12px;
+  font-size: 11px;
+  background: #fff;
+  margin-bottom: 14px;
+}
+
+.form-input input:focus {
+  box-shadow: 0 0 0 2px #2196f3;
+}
+
+.login-btn {
+  align-self: flex-end;
+  background: #2196f3;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-btn:hover {
+  background: #1676c4;
+}
+
+.login-divider {
+  height: 1px;
+  background: #fff;
+  opacity: 0.7;
+  margin: 12px 0 10px;
+}
+
+.forgot {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  color: #000;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .login-page {
+    flex-direction: column;
+  }
+  .login-container1 {
+    flex: none;
+    padding-bottom: 70px;
+  }
+  .hospital-div {
+    margin-top: 24px;
+  }
+  .login-container2 {
+    padding: 30px 16px;
+  }
+}

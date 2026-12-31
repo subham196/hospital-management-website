@@ -1,0 +1,43 @@
+.register-patient {
+  max-width: 640px;
+}
+.register-patient form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.register-patient label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+.register-patient input,
+.register-patient select,
+.register-patient textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px;
+  border: 1px solid #8a9aa0;
+  border-radius: 6px;
+}
+.register-patient .full-width {
+  grid-column: 1 / -1;
+}
+.register-patient .form-buttons {
+  display: flex;
+  gap: 12px;
+}
+.register-patient button {
+  font: inherit;
+  padding: 10px 20px;
+  border: 1px solid #0f6e75;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff;
+  color: #0f6e75;
+}
+.register-patient button[type="submit"] {
+  background: #0f6e75;
+  color: #fff;
+}
